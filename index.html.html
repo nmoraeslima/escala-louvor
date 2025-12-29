@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escala Premium - Igreja da Palavra</title>
+    <!-- Fonts: Inter for UI, Lora for elegance -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for standard icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a2f1a;
+            /* Forest Green */
+            --accent: #c5a059;
+            /* Champagne Gold */
+            --bg-gradient: linear-gradient(135deg, #0f1a0f 0%, #1a2f1a 100%);
+            --card-glass: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 3rem 1.5rem;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Header Premium Section */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .logo-container {
+            margin-bottom: 2rem;
+            display: inline-block;
+            position: relative;
+        }
+
+        .logo-main {
+            width: 120px;
+            height: auto;
+            border-radius: 12px;
+            filter: drop-shadow(0 0 15px rgba(197, 160, 89, 0.2));
+        }
+
+        h1 {
+            font-family: 'Lora', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #ffffff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* Interactive Filter */
+        .filter-section {
+            margin-bottom: 4rem;
+            text-align: center;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        .filter-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+
+        .filter-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(197, 160, 89, 0.5);
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            color: var(--primary);
+            font-weight: 600;
+            border-color: var(--accent);
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+        }
+
+        .arrival-badge {
+            margin-top: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 0.6rem 2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        /* Grid System */
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        /* Card Design - Glassmorphism */
+        .event-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Filtering States */
+        body.filtering .event-card {
+            opacity: 0.2;
+            transform: scale(0.95);
+            filter: grayscale(0.8);
+        }
+
+        body.filtering .event-card.highlight {
+            opacity: 1;
+            transform: scale(1.05);
+            filter: grayscale(0);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(197, 160, 89, 0.1);
+            z-index: 2;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .date-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .day-num {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .month-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        .leader-info {
+            text-align: right;
+        }
+
+        .leader-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+        }
+
+        .leader-name {
+            font-family: 'Lora', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        /* Team Structure */
+        .member-list {
+            list-style: none;
+        }
+
+        .member-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: color 0.3s ease;
+        }
+
+        /* Highlight specific member when filtering */
+        body.filtering .member-item.matching-member {
+            color: var(--accent);
+        }
+
+        body.filtering .member-item.matching-member .name {
+            color: var(--accent) !important;
+            font-weight: 700;
+        }
+
+        .member-item:last-child {
+            border: none;
+        }
+
+        .role-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.2rem;
+            color: var(--accent);
+            font-size: 1rem;
+        }
+
+        .member-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .name {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+
+        .role-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 6rem;
+            text-align: center;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .absences-panel {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .absences-panel strong {
+            color: var(--accent);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-btn {
+                font-size: 0.75rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+
+        @media print {
+            .filter-section {
+                display: none;
+            }
+
+            body {
+                background: #fff !important;
+                color: #000 !important;
+            }
+
+            .event-card {
+                border: 1px solid #ddd !important;
+                opacity: 1 !important;
+                filter: none !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo_igreja.jpg" alt="Igreja da Palavra" class="logo-main">
+            </div>
+            <h1>Igreja da Palavra</h1>
+            <p class="subtitle">Janeiro 2026</p>
+            <div class="arrival-badge">
+                <i class="fa-regular fa-clock"></i> Passagem de Som: 08:30h
+            </div>
+        </header>
+
+        <section class="filter-section">
+            <span class="filter-label">Selecione seu nome para ver seus dias</span>
+            <div class="filter-wrapper" id="filterOptions">
+                <button class="filter-btn active" data-name="all">Todos</button>
+                <!-- Names will be populated by JS -->
+            </div>
+        </section>
+
+        <section class="schedule-grid" id="scheduleGrid">
+
+            <!-- 04/01 -->
+            <article class="event-card"
+                data-members="Natan, Adrielle, Vilma, Ethiene, Anielle, Thiago, Rebeca, Hailton">
+                <div class="card-header">
+                    <div class="date-box">
+                        <span class="day-num">04</span>
+                        <span class="month-name">Jan</span>
+                    </div>
+                    <div class="leader-info">
+                        <p class="leader-label">Ministração</p>
+                        <p class="leader-name">Natan</p>
+                    </div>
+                </div>
+                <ul class="member-list">
+                    <li class="member-item" data-member="Natan">
+                        <div class="role-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+                        <div class="member-details">
+                            <span class="name">Natan</span>
+                            <span class="role-text">Líder / Violão</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Adrielle, Vilma, Ethiene">
+                        <div class="role-icon"><i class="fa-solid fa-microphone"></i></div>
+                        <div class="member-details">
+                            <span class="name">Adrielle, Vilma, Ethiene</span>
+                            <span class="role-text">Vocal</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Anielle">
+                        <div class="role-icon"><i class="fa-solid fa-music"></i></div>
+                        <div class="member-details">
+                            <span class="name">Anielle</span>
+                            <span class="role-text">Teclado</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Thiago">
+                        <div class="role-icon"><i class="fa-solid fa-guitar"></i></div>
+                        <div class="member-details">
+                            <span class="name">Thiago</span>
+                            <span class="role-text">Baixo</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Rebeca">
+                        <div class="role-icon"><i class="fa-solid fa-drum"></i></div>
+                        <div class="member-details">
+                            <span class="name">Rebeca</span>
+                            <span class="role-text">Bateria</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Hailton">
+                        <div class="role-icon"><i class="fa-solid fa-volume-high"></i></div>
+                        <div class="member-details">
+                            <span class="name">Hailton</span>
+                            <span class="role-text">Som</span>
+                        </div>
+                    </li>
+                </ul>
+            </article>
+
+            <!-- 11/01 -->
+            <article class="event-card"
+                data-members="Vanessa, Fernanda, Anielle, Natan, Adrielle, Giovanni, Rebeca, Hailton">
+                <div class="card-header">
+                    <div class="date-box">
+                        <span class="day-num">11</span>
+                        <span class="month-name">Jan</span>
+                    </div>
+                    <div class="leader-info">
+                        <p class="leader-label">Ministração</p>
+                        <p class="leader-name">Vanessa</p>
+                    </div>
+                </div>
+                <ul class="member-list">
+                    <li class="member-item" data-member="Vanessa">
+                        <div class="role-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+                        <div class="member-details">
+                            <span class="name">Vanessa</span>
+                            <span class="role-text">Líder / Violão</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Fernanda, Anielle">
+                        <div class="role-icon"><i class="fa-solid fa-microphone"></i></div>
+                        <div class="member-details">
+                            <span class="name">Fernanda, Anielle</span>
+                            <span class="role-text">Vocal</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Natan">
+                        <div class="role-icon"><i class="fa-solid fa-guitar"></i></div>
+                        <div class="member-details">
+                            <span class="name">Natan</span>
+                            <span class="role-text">Guitarra</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Adrielle">
+                        <div class="role-icon"><i class="fa-solid fa-music"></i></div>
+                        <div class="member-details">
+                            <span class="name">Adrielle</span>
+                            <span class="role-text">Teclado</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Giovanni">
+                        <div class="role-icon"><i class="fa-solid fa-guitar"></i></div>
+                        <div class="member-details">
+                            <span class="name">Giovanni</span>
+                            <span class="role-text">Baixo</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Rebeca">
+                        <div class="role-icon"><i class="fa-solid fa-drum"></i></div>
+                        <div class="member-details">
+                            <span class="name">Rebeca</span>
+                            <span class="role-text">Bateria</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Hailton">
+                        <div class="role-icon"><i class="fa-solid fa-volume-high"></i></div>
+                        <div class="member-details">
+                            <span class="name">Hailton</span>
+                            <span class="role-text">Som</span>
+                        </div>
+                    </li>
+                </ul>
+            </article>
+
+            <!-- 18/01 -->
+            <article class="event-card" data-members="Natan, Dayane, Vilma, Fernanda, Vanessa, Thiago, Rebeca, Hailton">
+                <div class="card-header">
+                    <div class="date-box">
+                        <span class="day-num">18</span>
+                        <span class="month-name">Jan</span>
+                    </div>
+                    <div class="leader-info">
+                        <p class="leader-label">Ministração</p>
+                        <p class="leader-name">Natan</p>
+                    </div>
+                </div>
+                <ul class="member-list">
+                    <li class="member-item" data-member="Natan">
+                        <div class="role-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+                        <div class="member-details">
+                            <span class="name">Natan</span>
+                            <span class="role-text">Líder / Violão</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Dayane, Vilma, Fernanda">
+                        <div class="role-icon"><i class="fa-solid fa-microphone"></i></div>
+                        <div class="member-details">
+                            <span class="name">Dayane, Vilma, Fernanda</span>
+                            <span class="role-text">Vocal</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Vanessa">
+                        <div class="role-icon"><i class="fa-solid fa-music"></i></div>
+                        <div class="member-details">
+                            <span class="name">Vanessa</span>
+                            <span class="role-text">Teclado</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Thiago">
+                        <div class="role-icon"><i class="fa-solid fa-guitar"></i></div>
+                        <div class="member-details">
+                            <span class="name">Thiago</span>
+                            <span class="role-text">Baixo</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Rebeca">
+                        <div class="role-icon"><i class="fa-solid fa-drum"></i></div>
+                        <div class="member-details">
+                            <span class="name">Rebeca</span>
+                            <span class="role-text">Bateria</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Hailton">
+                        <div class="role-icon"><i class="fa-solid fa-volume-high"></i></div>
+                        <div class="member-details">
+                            <span class="name">Hailton</span>
+                            <span class="role-text">Som</span>
+                        </div>
+                    </li>
+                </ul>
+            </article>
+
+            <!-- 25/01 -->
+            <article class="event-card" data-members="Dayane, Ethiene, Adrielle, Natan, Anielle, Yuki, Rebeca, Hailton">
+                <div class="card-header">
+                    <div class="date-box">
+                        <span class="day-num">25</span>
+                        <span class="month-name">Jan</span>
+                    </div>
+                    <div class="leader-info">
+                        <p class="leader-label">Ministração</p>
+                        <p class="leader-name">Dayane</p>
+                    </div>
+                </div>
+                <ul class="member-list">
+                    <li class="member-item" data-member="Dayane">
+                        <div class="role-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+                        <div class="member-details">
+                            <span class="name">Dayane</span>
+                            <span class="role-text">Líder</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Ethiene, Adrielle">
+                        <div class="role-icon"><i class="fa-solid fa-microphone"></i></div>
+                        <div class="member-details">
+                            <span class="name">Ethiene, Adrielle</span>
+                            <span class="role-text">Vocal</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Natan">
+                        <div class="role-icon"><i class="fa-solid fa-guitar"></i></div>
+                        <div class="member-details">
+                            <span class="name">Natan</span>
+                            <span class="role-text">Violão</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Anielle">
+                        <div class="role-icon"><i class="fa-solid fa-music"></i></div>
+                        <div class="member-details">
+                            <span class="name">Anielle</span>
+                            <span class="role-text">Teclado</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Yuki">
+                        <div class="role-icon"><i class="fa-solid fa-guitar"></i></div>
+                        <div class="member-details">
+                            <span class="name">Yuki</span>
+                            <span class="role-text">Baixo</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Rebeca">
+                        <div class="role-icon"><i class="fa-solid fa-drum"></i></div>
+                        <div class="member-details">
+                            <span class="name">Rebeca</span>
+                            <span class="role-text">Bateria</span>
+                        </div>
+                    </li>
+                    <li class="member-item" data-member="Hailton">
+                        <div class="role-icon"><i class="fa-solid fa-volume-high"></i></div>
+                        <div class="member-details">
+                            <span class="name">Hailton</span>
+                            <span class="role-text">Som</span>
+                        </div>
+                    </li>
+                </ul>
+            </article>
+
+        </section>
+
+        <footer>
+            <div class="absences-panel">
+                <p>Parabéns ao <strong>Rodrigo</strong> pela chegada da Lia! 👶</p>
+                <p><strong>Thiago</strong> off dias 11 e 25 (Giovanni e Yuki cobrindo).</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const membersList = [
+            "Adrielle", "Anielle", "Dayane", "Ethiene", "Fernanda",
+            "Gabriel", "Giovanni", "Hailton", "Natan", "Rebeca",
+            "Rodrigo", "Thiago", "Vanessa", "Vilma", "Yuki"
+        ];
+
+        const filterContainer = document.getElementById('filterOptions');
+        const cards = document.querySelectorAll('.event-card');
+        const memberItems = document.querySelectorAll('.member-item');
+
+        // Create buttons
+        membersList.forEach(name => {
+            const btn = document.createElement('button');
+            btn.className = 'filter-btn';
+            btn.textContent = name;
+            btn.dataset.name = name;
+            btn.onclick = () => filterBy(name, btn);
+            filterContainer.appendChild(btn);
+        });
+
+        function filterBy(name, activeBtn) {
+            // UI Update
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            activeBtn.classList.add('active');
+
+            if (name === 'all') {
+                document.body.classList.remove('filtering');
+                cards.forEach(c => c.classList.remove('highlight'));
+                memberItems.forEach(i => i.classList.remove('matching-member'));
+                return;
+            }
+
+            document.body.classList.add('filtering');
+
+            cards.forEach(card => {
+                const names = card.dataset.members;
+                if (names.includes(name)) {
+                    card.classList.add('highlight');
+                } else {
+                    card.classList.remove('highlight');
+                }
+            });
+
+            memberItems.forEach(item => {
+                const itemNames = item.dataset.member;
+                if (itemNames.includes(name)) {
+                    item.classList.add('matching-member');
+                } else {
+                    item.classList.remove('matching-member');
+                }
+            });
+        }
+
+        // Handle the "All" button specifically
+        document.querySelector('[data-name="all"]').onclick = (e) => filterBy('all', e.target);
+    </script>
+
+</body>
+
+</html>
